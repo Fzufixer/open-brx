@@ -1439,6 +1439,9 @@ def _sounds(query: str, addr: str | None) -> None:
     if q.lower().startswith("ids:"):
         want = [w.strip().upper() for w in q.split(":", 1)[1].split(",") if w.strip()]
         by = {e["id"]: e for e in data}
+        missing = list(dict.fromkeys(w for w in want if w not in by))
+        if missing:
+            print(f"Unknown sound IDs: {', '.join(missing)}", file=sys.stderr)
         hits = [by[w] for w in want if w in by]
     elif q.lower().startswith("category:"):
         want = q.split(":", 1)[1].lower()
